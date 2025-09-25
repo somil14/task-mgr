@@ -1,0 +1,12 @@
+services:
+  mongo:
+    image: mongo:6
+    container_name: task-mgr-mongo
+    ports: ["27017:27017"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.runCommand({ ping: 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/taskmgr
